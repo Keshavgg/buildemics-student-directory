@@ -39,14 +39,18 @@ function deterministicFallback(
   fallbackEmail: string,
   fallbackName: string
 ): GeneratedCardFields {
-  const lines = rawText
+  const cleanedText = rawText
+    .replace(/^(RESUME PDF:|PROJECTS & RESEARCH NOTES:|LINKS:)\s*/gim, "")
+    .trim();
+
+  const lines = cleanedText
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter(Boolean);
 
-  const githubMatch = rawText.match(/https?:\/\/(?:www\.)?github\.com\/[A-Za-z0-9_.-]+/i);
-  const linkedinMatch = rawText.match(/https?:\/\/(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9_.-]+/i);
-  const urlMatches = rawText.match(/https?:\/\/[^\s),]+/gi) || [];
+  const githubMatch = cleanedText.match(/https?:\/\/(?:www\.)?github\.com\/[A-Za-z0-9_.-]+/i);
+  const linkedinMatch = cleanedText.match(/https?:\/\/(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9_.-]+/i);
+  const urlMatches = cleanedText.match(/https?:\/\/[^\s),]+/gi) || [];
   const otherSite = urlMatches.find(
     (u) => !u.includes("github.com") && !u.includes("linkedin.com")
   );
@@ -57,7 +61,7 @@ function deterministicFallback(
     "SQL", "Java", "Spring Boot", "C++", "ROS", "OpenCV", "Qiskit", "Redis", "AWS",
   ];
   const detectedSkills = knownSkills.filter((s) =>
-    new RegExp(`\\b${s.replace(/[.+]/g, "\\$&")}\\b`, "i").test(rawText)
+    new RegExp(`\\b${s.replace(/[.+]/g, "\\$&")}\\b`, "i").test(cleanedText)
   );
 
   const knownSubjects = [
@@ -65,12 +69,17 @@ function deterministicFallback(
     "Biology", "Bioinformatics", "Robotics", "Physics", "Mathematics", "Data Science",
   ];
   const detectedSubjects = knownSubjects.filter((sub) =>
-    rawText.toLowerCase().includes(sub.toLowerCase().split(" ")[0])
+    cleanedText.toLowerCase().includes(sub.toLowerCase().split(" ")[0])
   );
 
+  const firstLineName = lines[0]
+    ?.replace(/(\+?\d[\d\s-]{8,}|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|https?:\/\/\S+|linkedin\.com\/\S+|github\.com\/\S+)/gi, "")
+    .replace(/[|•·]+/g, " ")
+    .trim();
+
   const guessedName =
-    (lines[0] && lines[0].length < 45 && !lines[0].includes("@") && !lines[0].startsWith("http")
-      ? lines[0]
+    (firstLineName && firstLineName.length >= 2 && firstLineName.length < 45
+      ? firstLineName
       : fallbackName) || fallbackEmail.split("@")[0];
 
   const schoolLine =
@@ -78,27 +87,32 @@ function deterministicFallback(
       /(school|institute|university|academy|college|public school|high school|iit|mait)/i.test(l)
     ) || "Independent Student Researcher";
 
-  const gradeMatch = rawText.match(/\b(Grade\s*\d{1,2}|Class\s*\d{1,2}|Year\s*\d|B\.?Tech|Undergraduate)\b/i);
+  const gradeMatch = cleanedText.match(/\b(Grade\s*\d{1,2}|Class\s*\d{1,2}|Year\s*\d|B\.?Tech|Undergraduate)\b/i);
 
   const projects: ResearchProject[] = [];
   const projLines = lines.filter(
-    (l) => l.length > 25 && /(project|built|researched|developed|trained|designed|created)/i.test(l)
+    (l) => l.length > 30 && !l.startsWith("•") && /(project|built|researched|developed|trained|designed|created|intern|system|engine|app)/i.test(l)
   );
   for (const pl of projLines.slice(0, 3)) {
-    const [titlePart, ...rest] = pl.split(/[:\-–|]/);
+    const cleanPl = pl.replace(/^[•\-–*]\s*/, "").trim();
+    const [titlePart, ...rest] = cleanPl.split(/[:\-–|]/);
     projects.push({
       title: (titlePart || "Research & Engineering Project").slice(0, 80).trim(),
-      description: rest.length > 0 ? rest.join(" - ").trim().slice(0, 240) : pl.slice(0, 240),
+      description: rest.length > 0 ? rest.join(" - ").trim().slice(0, 240) : cleanPl.slice(0, 240),
       tags: detectedSkills.slice(0, 3),
     });
   }
-  if (projects.length === 0 && rawText.trim().length > 0) {
+  if (projects.length === 0 && cleanedText.length > 0) {
     projects.push({
       title: "Student Research & Technical Portfolio",
-      description: rawText.trim().slice(0, 220),
+      description: cleanedText.slice(0, 220),
       tags: detectedSkills.slice(0, 3),
     });
   }
+
+  const bioText = detectedSkills.length > 0
+    ? `${guessedName} is a student builder and researcher at ${schoolLine} working with ${detectedSkills.slice(0, 5).join(", ")}.`
+    : `${guessedName} is a student builder and researcher at ${schoolLine}.`;
 
   return {
     name: guessedName,
@@ -108,7 +122,7 @@ function deterministicFallback(
       detectedSkills.length > 0
         ? `Student Builder & Researcher in ${detectedSkills.slice(0, 3).join(", ")}`
         : "Student Researcher & Technical Builder",
-    bio: lines.slice(0, 4).join(" ").slice(0, 280) || "Building real-world research and engineering projects.",
+    bio: bioText,
     subjects: detectedSubjects.length > 0 ? detectedSubjects.slice(0, 3) : ["Computer Science"],
     skills: detectedSkills.length > 0 ? detectedSkills.slice(0, 8) : ["Python", "Research"],
     researchAndProjects: projects,
