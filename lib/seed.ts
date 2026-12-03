@@ -1,0 +1,283 @@
+import { StudentProfile } from "./types";
+
+export const SEED_PROFILES: StudentProfile[] = [
+  {
+    id: "seed-1",
+    slug: "ananya-sharma",
+    email: "ananya.sharma@buildemics.edu",
+    name: "Ananya Sharma",
+    school: "Delhi Public School, R.K. Puram",
+    grade: "Grade 12",
+    headline: "Climate Modeling & Solar Microgrid Forecasting with Graph Neural Networks",
+    bio: "Completed a 12-week Buildemics research programme with a PhD mentor from ETH Zurich, building spatio-temporal GNNs to predict village-level solar microgrid load and monsoon cloud cover.",
+    subjects: ["Climate Science", "Machine Learning", "Physics"],
+    skills: ["Python", "PyTorch", "Graph Neural Networks", "xarray", "FastAPI", "GIS"],
+    researchAndProjects: [
+      {
+        title: "MonsoonCast: Spatio-Temporal GNN for Solar Microgrid Dispatch",
+        description:
+          "Trained a graph attention network on 8 years of ERA5 satellite irradiance data, reducing 6-hour forecast RMSE by 23% across 14 rural microgrids.",
+        tags: ["Climate Research", "PyTorch", "GNN", "Renewable Energy"],
+        link: "https://github.com/buildemics-showcase/monsooncast",
+        mentor: "Dr. Lukas Meier (ETH Zurich)",
+      },
+      {
+        title: "Open Carbon Footprint Estimator for School Campuses",
+        description:
+          "Built an interactive emissions calculator tracking electricity, transport, and cafeteria waste for Indian K-12 schools.",
+        tags: ["Climate", "Next.js", "Sustainability"],
+      },
+    ],
+    links: {
+      github: "https://github.com/buildemics-showcase",
+      linkedin: "https://linkedin.com",
+      paper: "https://arxiv.org",
+    },
+    isBuildemicsResearcher: true,
+    cohort: "Summer 2026 Cohort",
+    consentPublic: true,
+    privacy: { hideSchool: false, hideEmail: true },
+    updatedAt: "2026-11-20T10:00:00Z",
+  },
+  {
+    id: "seed-2",
+    slug: "rohan-kulkarni",
+    email: "rohan.kulkarni@buildemics.edu",
+    name: "Rohan Kulkarni",
+    school: "National Public School, Indiranagar",
+    grade: "Grade 11",
+    headline: "Computational Biology & CRISPR Off-Target Prediction Using Transformers",
+    bio: "Buildemics Researcher exploring DNA language models to score CRISPR-Cas9 guide RNA specificity and reduce off-target edits in therapeutic gene-editing pipelines.",
+    subjects: ["Biology", "Bioinformatics", "Computer Science"],
+    skills: ["Python", "Biopython", "Transformers", "Hugging Face", "RDKit", "Pandas"],
+    researchAndProjects: [
+      {
+        title: "GuideGuard: Attention-Based CRISPR Off-Target Scorer",
+        description:
+          "Fine-tuned a lightweight k-mer DNA transformer on Change-seq datasets, achieving 0.94 AUROC on unseen genomic loci.",
+        tags: ["CRISPR", "Genomics", "Transformers", "Bioinformatics"],
+        link: "https://github.com/buildemics-showcase/guideguard",
+        mentor: "Dr. Meera Krishnan (NCBS Bengaluru)",
+      },
+      {
+        title: "Protein Stability Visualizer",
+        description:
+          "Web dashboard comparing AlphaFold pLDDT confidence scores across missense variants.",
+        tags: ["Structural Biology", "React", "Python"],
+      },
+    ],
+    links: {
+      github: "https://github.com/buildemics-showcase",
+      website: "https://buildemics.com",
+    },
+    isBuildemicsResearcher: true,
+    cohort: "Autumn 2026 Cohort",
+    consentPublic: true,
+    privacy: { hideSchool: false, hideEmail: true },
+    updatedAt: "2026-11-22T14:30:00Z",
+  },
+  {
+    id: "seed-3",
+    slug: "kabir-nair",
+    email: "kabir.nair@buildemics.edu",
+    name: "Kabir Nair",
+    school: "Greenwood High International, Bengaluru",
+    grade: "Grade 12",
+    headline: "AI Safety, LLM Hallucination Benchmarks & Multi-Agent Evals",
+    bio: "Buildemics Researcher focused on evaluating tool-using language models under adversarial prompts and building reproducible benchmark harnesses.",
+    subjects: ["Artificial Intelligence", "Computer Science", "Mathematics"],
+    skills: ["TypeScript", "Next.js", "Python", "LangChain", "OpenAI API", "Evals"],
+    researchAndProjects: [
+      {
+        title: "CiteCheck: Automated Citation Verification for LLM Research Assistants",
+        description:
+          "Evaluated 6 frontier LLMs across 400 synthetic scientific queries, catching fabricated DOIs with 98.2% precision.",
+        tags: ["AI Safety", "LLMs", "Evals", "RAG"],
+        link: "https://github.com/buildemics-showcase/citecheck",
+        mentor: "Dr. Siddharth Rao (IIIT Hyderabad)",
+      },
+    ],
+    links: {
+      github: "https://github.com/buildemics-showcase",
+      linkedin: "https://linkedin.com",
+    },
+    isBuildemicsResearcher: true,
+    cohort: "Summer 2026 Cohort",
+    consentPublic: true,
+    privacy: { hideSchool: false, hideEmail: true },
+    updatedAt: "2026-11-18T09:15:00Z",
+  },
+  {
+    id: "seed-4",
+    slug: "tara-deshmukh",
+    email: "tara.deshmukh@buildemics.edu",
+    name: "Tara Deshmukh",
+    school: "Campion School, Mumbai",
+    grade: "Grade 11",
+    headline: "Low-Cost Edge Computer Vision for Early Crop Disease Detection",
+    bio: "Buildemics Researcher deploying quantized MobileNetV3 models onto Raspberry Pi cameras for offline leaf-blight detection in Maharashtra farms.",
+    subjects: ["Computer Vision", "Agriculture Tech", "Embedded Systems"],
+    skills: ["Python", "ONNX", "TensorFlow Lite", "OpenCV", "Raspberry Pi", "Docker"],
+    researchAndProjects: [
+      {
+        title: "LeafScan Edge: Offline Crop Pathology Detector",
+        description:
+          "Distilled a vision classifier to 3.4 MB running at 18 FPS on Raspberry Pi Zero 2W with 93.7% field accuracy on tomato and cotton leaf datasets.",
+        tags: ["Computer Vision", "Edge AI", "Climate & Agriculture"],
+        link: "https://github.com/buildemics-showcase/leafscan",
+        mentor: "Dr. Arvind Kulkarni (IIT Bombay)",
+      },
+    ],
+    links: {
+      github: "https://github.com/buildemics-showcase",
+    },
+    isBuildemicsResearcher: true,
+    cohort: "Autumn 2026 Cohort",
+    consentPublic: true,
+    privacy: { hideSchool: false, hideEmail: true },
+    updatedAt: "2026-11-25T11:00:00Z",
+  },
+  {
+    id: "seed-5",
+    slug: "arjun-mehta",
+    email: "arjun.mehta@buildemics.edu",
+    name: "Arjun Mehta",
+    school: "Maharaja Agrasen Institute of Technology, Delhi",
+    grade: "Undergraduate (Year 3)",
+    headline: "Full-Stack Systems & Conversational Voice AI Engineer",
+    bio: "B.Tech CSE builder working on real-time voice agent simulation, distributed task queues, and sub-50ms FastAPI/PostgreSQL backends.",
+    subjects: ["Distributed Systems", "Artificial Intelligence", "Backend Engineering"],
+    skills: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "Docker", "WebSockets"],
+    researchAndProjects: [
+      {
+        title: "Gym-World Voice Agent Simulator",
+        description:
+          "Synthetic agent-to-agent telephony evaluation harness using WebSockets, bidirectional audio bridges, and automated rubric scoring.",
+        tags: ["Voice AI", "WebSockets", "Python"],
+        link: "https://github.com/buildemics-showcase/gym-world",
+      },
+      {
+        title: "QuickShelf Visibility & Trust Pipeline",
+        description:
+          "Resumable SQLite WAL crawler and grounded Text-to-SQL analytics dashboard with strict data-quality trust gates.",
+        tags: ["Data Engineering", "SQLite", "LLMs"],
+      },
+    ],
+    links: {
+      github: "https://github.com/buildemics-showcase",
+      linkedin: "https://linkedin.com",
+    },
+    isBuildemicsResearcher: false,
+    consentPublic: true,
+    privacy: { hideSchool: false, hideEmail: false },
+    updatedAt: "2026-11-29T16:00:00Z",
+  },
+  {
+    id: "seed-6",
+    slug: "zoya-khan",
+    email: "zoya.khan@buildemics.edu",
+    name: "Zoya Khan",
+    school: "La Martiniere for Girls, Kolkata",
+    grade: "Grade 12",
+    headline: "Urban Flood Risk Mapping & Climate Resilience Analytics",
+    bio: "Passionate about geospatial data science and climate adaptation, combining OpenStreetMap elevation layers with municipal rainfall records.",
+    subjects: ["Climate Science", "Data Science", "Geography"],
+    skills: ["Python", "GeoPandas", "QGIS", "Scikit-learn", "SQL", "D3.js"],
+    researchAndProjects: [
+      {
+        title: "DrainNet: Ward-Level Urban Waterlogging Risk Index",
+        description:
+          "Modeled flood susceptibility across 144 Kolkata wards using elevation, impervious surface ratio, and historical monsoon rainfall.",
+        tags: ["Climate Research", "Geospatial", "Urban Planning"],
+      },
+    ],
+    links: {
+      github: "https://github.com/buildemics-showcase",
+    },
+    isBuildemicsResearcher: false,
+    consentPublic: true,
+    privacy: { hideSchool: false, hideEmail: true },
+    updatedAt: "2026-11-26T08:45:00Z",
+  },
+  {
+    id: "seed-7",
+    slug: "vikram-iyer",
+    email: "vikram.iyer@buildemics.edu",
+    name: "Vikram Iyer",
+    school: "PSBB Senior Secondary School, Chennai",
+    grade: "Grade 11",
+    headline: "Autonomous Swarm Robotics & Path-Planning Simulation",
+    bio: "Building multi-robot collision-avoidance algorithms in ROS 2 and WebGL for warehouse and disaster-response coordination.",
+    subjects: ["Robotics", "Mathematics", "Computer Science"],
+    skills: ["C++", "Python", "ROS 2", "Three.js", "Linear Algebra"],
+    researchAndProjects: [
+      {
+        title: "ORCA-Sim: Real-Time Multi-Agent Pathfinding Sandbox",
+        description:
+          "Browser-based 2D/3D simulator comparing A*, RRT*, and Optimal Reciprocal Collision Avoidance for 50+ autonomous agents.",
+        tags: ["Robotics", "Path Planning", "C++"],
+      },
+    ],
+    links: {
+      github: "https://github.com/buildemics-showcase",
+    },
+    isBuildemicsResearcher: false,
+    consentPublic: true,
+    privacy: { hideSchool: false, hideEmail: true },
+    updatedAt: "2026-11-24T12:10:00Z",
+  },
+  {
+    id: "seed-8",
+    slug: "ishita-bose",
+    email: "ishita.bose@buildemics.edu",
+    name: "Ishita Bose",
+    school: "Sri Kumaran Children's Home, Bengaluru",
+    grade: "Grade 10",
+    headline: "Accessible Sign-Language Translation & Assistive EdTech",
+    bio: "Youngest builder in the directory, focused on MediaPipe hand-pose estimation and multilingual Indian Sign Language learning tools.",
+    subjects: ["Accessibility", "Machine Learning", "Education"],
+    skills: ["JavaScript", "React", "MediaPipe", "TensorFlow.js", "Tailwind CSS"],
+    researchAndProjects: [
+      {
+        title: "MudraLearn: Real-Time ISL Alphabet Tutor",
+        description:
+          "Client-side webcam hand-landmark classifier helping hearing-impaired primary students practice Indian Sign Language letters.",
+        tags: ["Accessibility", "EdTech", "Computer Vision"],
+      },
+    ],
+    links: {
+      github: "https://github.com/buildemics-showcase",
+    },
+    isBuildemicsResearcher: false,
+    consentPublic: true,
+    privacy: { hideSchool: false, hideEmail: true },
+    updatedAt: "2026-11-27T17:20:00Z",
+  },
+  {
+    id: "seed-9",
+    slug: "dev-malhotra",
+    email: "dev.malhotra@buildemics.edu",
+    name: "Dev Malhotra",
+    school: "Modern School, Barakhamba Road",
+    grade: "Grade 12",
+    headline: "Quantum Circuit Simulation & Error Mitigation Experiments",
+    bio: "Exploring variational quantum eigensolvers (VQE) for small molecule ground-state energy estimation using Qiskit.",
+    subjects: ["Quantum Computing", "Chemistry", "Physics"],
+    skills: ["Python", "Qiskit", "NumPy", "SciPy", "Jupyter"],
+    researchAndProjects: [
+      {
+        title: "Zero-Noise Extrapolation for H2 & LiH VQE Circuits",
+        description:
+          "Benchmarked readout error mitigation and pulse stretching on noisy quantum simulators, cutting energy error by 38%.",
+        tags: ["Quantum Computing", "Chemistry", "Physics"],
+      },
+    ],
+    links: {
+      github: "https://github.com/buildemics-showcase",
+    },
+    isBuildemicsResearcher: false,
+    consentPublic: true,
+    privacy: { hideSchool: false, hideEmail: true },
+    updatedAt: "2026-11-21T19:00:00Z",
+  },
+];
