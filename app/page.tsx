@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { getPublicProfiles } from "@/lib/store";
+import { getCookieProfile } from "@/lib/auth";
 import { DirectoryClient } from "@/components/DirectoryClient";
 import { Sparkles, ArrowRight } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const profiles = getPublicProfiles();
+export default async function HomePage() {
+  const cookieProfile = await getCookieProfile();
+  const profiles = getPublicProfiles(cookieProfile);
   const researcherCount = profiles.filter((p) => p.isBuildemicsResearcher).length;
 
   return (

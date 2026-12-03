@@ -46,8 +46,20 @@ export function sanitizeForPublic(profile: StudentProfile): StudentProfile {
   };
 }
 
-export function getPublicProfiles(): StudentProfile[] {
+export function getPublicProfiles(cookieProfile?: StudentProfile | null): StudentProfile[] {
   const all = loadAll();
+  if (cookieProfile) {
+    const idx = all.findIndex(
+      (p) =>
+        p.email.toLowerCase() === cookieProfile.email.toLowerCase() ||
+        p.slug === cookieProfile.slug
+    );
+    if (idx >= 0) {
+      all[idx] = cookieProfile;
+    } else {
+      all.unshift(cookieProfile);
+    }
+  }
   return all
     .filter((p) => p.consentPublic === true)
     .sort((a, b) => {
@@ -59,7 +71,15 @@ export function getPublicProfiles(): StudentProfile[] {
     .map(sanitizeForPublic);
 }
 
-export function getPublicProfileBySlug(slug: string): StudentProfile | null {
+export function getPublicProfileBySlug(
+  slug: string,
+  cookieProfile?: StudentProfile | null
+): StudentProfile | null {
+  if (cookieProfile && cookieProfile.slug === slug) {
+    return cookieProfile.consentPublic === true
+      ? sanitizeForPublic(cookieProfile)
+      : null;
+  }
   const all = loadAll();
   const found = all.find((p) => p.slug === slug && p.consentPublic === true);
   return found ? sanitizeForPublic(found) : null;

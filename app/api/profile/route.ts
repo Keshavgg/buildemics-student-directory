@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/auth";
+import {
+  encodeProfileCookie,
+  getCookieProfile,
+  getSessionUser,
+  PROFILE_COOKIE_NAME,
+} from "@/lib/auth";
 import { getOrCreateProfileForUser, upsertProfile } from "@/lib/store";
 
 export async function GET() {
@@ -7,7 +12,11 @@ export async function GET() {
   if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const profile = getOrCreateProfileForUser(user.email, user.name);
+  const cookieProf = await getCookieProfile();
+  const profile =
+    cookieProf && cookieProf.email.toLowerCase() === user.email.toLowerCase()
+      ? cookieProf
+      : getOrCreateProfileForUser(user.email, user.name);
   return NextResponse.json({ profile, user });
 }
 
@@ -19,7 +28,11 @@ export async function PUT(req: NextRequest) {
 
   try {
     const body = await req.json();
-    const existing = getOrCreateProfileForUser(user.email, user.name);
+    const cookieProf = await getCookieProfile();
+    const existing =
+      cookieProf && cookieProf.email.toLowerCase() === user.email.toLowerCase()
+        ? cookieProf
+        : getOrCreateProfileForUser(user.email, user.name);
 
     const updated = upsertProfile({
       ...existing,
@@ -47,7 +60,14 @@ export async function PUT(req: NextRequest) {
       cohort: body.cohort !== undefined ? String(body.cohort) : existing.cohort,
     });
 
-    return NextResponse.json({ ok: true, profile: updated });
+    const res = NextResponse.json({ ok: true, profile: updated });
+    res.cookies.set(PROFILE_COOKIE_NAME, encodeProfileCookie(updated), {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7,
+    });
+    return res;
   } catch {
     return NextResponse.json({ error: "Failed to save profile" }, { status: 400 });
   }

@@ -1,8 +1,9 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
-import { SessionUser } from "./types";
+import { SessionUser, StudentProfile } from "./types";
 
 const COOKIE_NAME = "buildemics_session";
+const PROFILE_COOKIE_NAME = "buildemics_user_profile";
 const SECRET = process.env.SESSION_SECRET || "buildemics-dev-secret-2026-key";
 
 function sign(payload: string): string {
@@ -30,4 +31,19 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   return decodeSession(store.get(COOKIE_NAME)?.value);
 }
 
-export { COOKIE_NAME };
+export function encodeProfileCookie(profile: StudentProfile): string {
+  return Buffer.from(JSON.stringify(profile), "utf-8").toString("base64url");
+}
+
+export async function getCookieProfile(): Promise<StudentProfile | null> {
+  const store = await cookies();
+  const raw = store.get(PROFILE_COOKIE_NAME)?.value;
+  if (!raw) return null;
+  try {
+    return JSON.parse(Buffer.from(raw, "base64url").toString("utf-8")) as StudentProfile;
+  } catch {
+    return null;
+  }
+}
+
+export { COOKIE_NAME, PROFILE_COOKIE_NAME };

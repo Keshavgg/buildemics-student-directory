@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { COOKIE_NAME, encodeSession, getSessionUser } from "@/lib/auth";
+import {
+  COOKIE_NAME,
+  PROFILE_COOKIE_NAME,
+  encodeSession,
+  getSessionUser,
+} from "@/lib/auth";
 import { getOrCreateProfileForUser } from "@/lib/store";
 
 export async function GET() {
@@ -45,5 +50,6 @@ export async function POST(req: NextRequest) {
 export async function DELETE() {
   const res = NextResponse.json({ ok: true });
   res.cookies.delete(COOKIE_NAME);
+  res.cookies.delete(PROFILE_COOKIE_NAME);
   return res;
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPublicProfileBySlug } from "@/lib/store";
+import { getCookieProfile } from "@/lib/auth";
 import { ShareButton } from "@/components/ShareButton";
 import {
   ArrowLeft,
@@ -20,7 +21,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const profile = getPublicProfileBySlug(slug);
+  const cookieProfile = await getCookieProfile();
+  const profile = getPublicProfileBySlug(slug, cookieProfile);
   if (!profile) {
     return { title: "Profile Not Found" };
   }
@@ -41,7 +43,8 @@ export default async function StudentProfilePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const profile = getPublicProfileBySlug(slug);
+  const cookieProfile = await getCookieProfile();
+  const profile = getPublicProfileBySlug(slug, cookieProfile);
   if (!profile) {
     notFound();
   }
